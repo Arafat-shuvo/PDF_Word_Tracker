@@ -1,0 +1,28 @@
+pip install PyMuPDF
+import fitz  # PyMuPDF
+
+def word_count_pdf(file_path):
+    try:
+        # Open the PDF file
+        doc = fitz.open(file_path)
+
+        # Initialize word count
+        word_count = 0
+        
+        # Loop through each page
+        for page_num in range(doc.page_count):
+            page = doc.load_page(page_num)  # Load each page
+            text = page.get_text("text")    # Extract text from the page
+            words = text.split()            # Split text into words
+            word_count += len(words)        # Count the words in the page
+
+        print(f"The total word count is: {word_count}")
+
+    except FileNotFoundError:
+        print(f"Error: The file at {file_path} was not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+# Usage
+file_path = 'path_to_your_novel.pdf'  # Replace with the path to your PDF file
+word_count_pdf(file_path)
